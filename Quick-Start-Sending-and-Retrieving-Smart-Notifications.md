@@ -18,14 +18,14 @@ Welcome to our quick start guide on sending and retrieving Workgrid Smart Notifi
 
 The first step is to open your web browser and navigate to `https://${companyCode}.workgrid.com/console` and sign in. After signing in to the Workgrid Console navigate to the "Toolbar" section by clicking on the item below:
 
-[[https://github.com/workgrid/headless-documentation/blob/master/assets/toolbar-navigation-item.png|alt=Toolbar navigation item]]
+[[assets/toolbar-navigation-item.png|alt=Toolbar navigation item]]
 
 Once in the Toolbar section click "Add Toolbar":
 
-[[https://github.com/workgrid/headless-documentation/blob/master/assets/add-toolbar.png|alt=Add Toolbar]]
+[[assets/add-toolbar.png|alt=Add Toolbar]]
 
 Then fill in the "Name", "Description" and click "Generate Credentials":
 
-[[https://github.com/workgrid/headless-documentation/blob/master/assets/adding-a-toolbar.png|alt=Adding a Toolbar]]
+[[assets/adding-a-toolbar.gif|alt=Adding a Toolbar]]
 
 Be sure to save the `clientId` and `clientSecret`. You will not be able to retrieve the password again.
