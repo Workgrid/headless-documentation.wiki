@@ -44,7 +44,7 @@ export WORKGRID_USERNAME=<REPLACE-WITH-YOUR-EMAIL-ADDRESS-FROM-YOUR-WORKGRID-PRO
 export WORKGRID_COMPANY_CODE=<REPLACE-WITH-YOUR-COMPANY-CODE>
 ```
 
-Let's confirm they are set on your environment. On MacOS we can do that by running the command below:
+Let's confirm they are set on your environment. On a *nix we can do that by running the command below:
 
 ```shell
 $ env | grep WORKGRID_
@@ -118,7 +118,7 @@ You should get a response like the following:
 ]
 ```
 
-The `jobStatus` of processing means Workgrid is not processing your request to send a Smart Notification. If you would like to see the status of this job and confirm it has been completed run the following command in your terminal by adding the `jobId` after the `/v2/jobs` in the URL.
+The `jobStatus` of `processing` means Workgrid is now processing your request to send a Smart Notification. If you would like to see the status of this job and confirm it has been completed run the following command in your terminal by adding the `jobId` after the `/v2/jobs` in the URL.
 
 ```shell
 curl --request GET \
@@ -138,7 +138,7 @@ If the job has completed successfully `jobStatus` will have a value of `complete
 }
 ```
 
-Before continuing confirm that the `jobStatus` is `completed`. Keep your terminal open as we'll use it later in this tutorial.
+Before continuing, confirm that the `jobStatus` is `completed`. Keep your terminal open as we'll use it later in this tutorial.
 
 # Provisioning Client Credentials
 
@@ -183,7 +183,7 @@ WORKGRID_USER_CLIENT_ID=<OMITTED>
 WORKGRID_USER_CLIENT_SECRET=<OMITTED>
 ```
 
-Before we can send a smart notification we need to get an authentication token using an OAuth 2 client credentials grant. Run the command below to retrieve the token.
+Before we can retrieve a notification we need to get an authentication token using an OAuth 2 client credentials grant. Run the command below to retrieve the token.
 
 ```shell
 curl --request POST \
@@ -229,7 +229,7 @@ The response will look something like this:
 }
 ```
 
-The the value of the `token` and store it in an environment variable named `WORKGRID_USER_TOKEN` by running a command liek the following:
+Take the value of the `token` and store it in an environment variable named `WORKGRID_USER_TOKEN` by running a command liek the following:
 
 ```shell
 export WORKGRID_USER_TOKEN="<REPLACE-WITH-TOKEN>"
