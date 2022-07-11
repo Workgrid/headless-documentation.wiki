@@ -17,7 +17,7 @@ Welcome to our quick start guide on sending and retrieving Workgrid Smart Notifi
 
 # Provisioning App Credentials
 
-Now navigate to the Apps section of the Workgrid Console by clicking on the "Apps" item via our navigation.
+The first step is to open your web browser and navigate to `https://${companyCode}.workgrid.com/console` and sign in. After signing in to the Workgrid Console navigate to the "Apps" section by clicking on the item below:
 
 [[assets/apps-navigation.png|alt=Apps navigation]]
 
@@ -142,7 +142,7 @@ Before continuing confirm that the `jobStatus` is `completed`. Keep your termina
 
 # Provisioning Client Credentials
 
-The first step is to open your web browser and navigate to `https://${companyCode}.workgrid.com/console` and sign in. After signing in to the Workgrid Console navigate to the "Toolbar" section by clicking on the item below:
+Go back to the browser tab from when you provisioned App credentials earlier and click on the "Toolbars" navigation item as shown below:
 
 [[assets/toolbar-navigation-item.png|alt=Toolbar navigation item]]
 
