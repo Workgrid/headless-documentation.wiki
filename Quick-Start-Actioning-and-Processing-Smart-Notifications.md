@@ -244,20 +244,20 @@ You should get a response like the following:
 
 ```json
 {
-    "items": [
-        {
-            "eventId": "31948b35-c594-43be-b1e4-07aef453e1a1",
-            "eventType": "Notification.Action",
-            "eventStatus": "unprocessed",
-            "eventData": {
-                "approve": true
-            },
-            "userName": <OMITTED>,
-            "userId":<OMITTED>,
-            "notificationId": "c6cf65ef-bb01-442d-b449-9b2943ab2d03",
-            "correlationId": "aeb604f3-bdc4-4d39-aeb0-2838e741263f"
-        }
-    ]
+  "items": [
+    {
+      "eventId": "31948b35-c594-43be-b1e4-07aef453e1a1",
+      "eventType": "Notification.Action",
+      "eventStatus": "unprocessed",
+      "eventData": {
+        "approve": true
+      },
+      "userName": "<OMITTED>",
+      "userId": "<OMITTED>",
+      "notificationId": "c6cf65ef-bb01-442d-b449-9b2943ab2d03",
+      "correlationId": "aeb604f3-bdc4-4d39-aeb0-2838e741263f"
+    }
+  ]
 }
 ```
 
