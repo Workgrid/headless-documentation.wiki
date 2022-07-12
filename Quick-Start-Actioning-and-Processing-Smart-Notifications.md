@@ -225,7 +225,7 @@ You should get a response like the following:
 { "status": "success", "data": null }
 ```
 
-Congratulations! You have delivered, retrieved and actioned your first Smart Notification in Workgrid. Next step is to update the event as processed
+Congratulations! You have delivered, retrieved and actioned a Smart Notification in Workgrid. Next step is to update the event as processed.
 
 # Marking the Event as Processed
 
