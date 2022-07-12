@@ -4,16 +4,16 @@ Welcome to our quick start guide on sending and retrieving Workgrid Smart Notifi
 
 # You will learn
 
-* How to provision Workgrid app credentials
-* How to send a Workgrid Smart Notification
-* How to provision credentials for our client APIs
-* How to retrieve a Workgrid Smart Notification
+- How to provision Workgrid app credentials
+- How to send a Workgrid Smart Notification
+- How to provision credentials for our client APIs
+- How to retrieve a Workgrid Smart Notification
 
 # Prerequisites
 
-* You have access to a Workgrid tenant
-* You are an _Organization Admin_ in your Workgrid tenant
-* Have access to a terminal with `curl` available. Please note that the examples shown below use the Terminal app on MacOS.
+- You have access to a Workgrid tenant
+- You are an _Organization Admin_ in your Workgrid tenant
+- Have access to a terminal with `curl` available. Please note that the examples shown below use the Terminal app on MacOS.
 
 # Provisioning App Credentials
 
@@ -35,7 +35,7 @@ Be sure to save the `clientId` and `clientSecret`. You will not be able to retri
 
 Now we will work through the process of sending a Smart Notification to yourself in Workgrid. Smart Notifications are a flexible framework to deliver content to Workgrid users. In this tutorial we will be sending a Smart Notification that only contains the minimal amount of content. You can find more information about Smart Notifications and their capabilities [here]().
 
-Now open a terminal on your device. We will be setting some environment variables so the commands below may need to be tailored to your platform if your shell isn't compatible with bash or zsh. To start we'll set environment variables for the app credentials, company code, and the user we want to send the notification to which is most likely yourself.
+Now open a terminal on your device. We will be setting some environment variables so the commands below may need to be tailed to your platform if your shell isn't compatible with bash or zsh. To start we'll set environment variables for the app credentials, company code, and the user we want to send the notification to which is most likely yourself.
 
 ```shell
 export WORKGRID_APP_CLIENT_ID=<REPLACE-WITH-CLIENT-ID>
@@ -44,7 +44,7 @@ export WORKGRID_USERNAME=<REPLACE-WITH-YOUR-EMAIL-ADDRESS-FROM-YOUR-WORKGRID-PRO
 export WORKGRID_COMPANY_CODE=<REPLACE-WITH-YOUR-COMPANY-CODE>
 ```
 
-Let's confirm they are set on your environment. On a *nix we can do that by running the command below:
+Let's confirm they are set on your environment. On a \*nix we can do that by running the command below:
 
 ```shell
 $ env | grep WORKGRID_
@@ -68,7 +68,7 @@ curl --request POST \
 The response will look something like this:
 
 ```json
-{"access_token":"<OMITTED>","expires_in":3600,"token_type":"Bearer"}
+{ "access_token": "<OMITTED>", "expires_in": 3600, "token_type": "Bearer" }
 ```
 
 Take the value of the `access_token` and store it in an environment variable named `WORKGRID_APP_CLIENT_ACCESS_TOKEN` by running a command like the following:
@@ -89,26 +89,17 @@ curl --request POST \
         \"type\": \"notification.create\",
         \"data\": {
           \"location\": \"toknow\",
-            \"audience\": [
-                {
-                    \"type\": \"email\",
-                    \"value\": \"${WORKGRID_USERNAME}\"
-                }
-            ],
-            \"version\": \"3.0\",
-            \"localizations\": {
-                \"en-US\": {
-                    \"category\": \"Test\",
-                    \"from\": {
-                        \"name\": \"Quick Start App\",
-                        \"iconUrl\": \"https://via.placeholder.com/64x64.png\"
-                    },
-                    \"summary\": {
-                         \"title\": \"Hello\",
-                          \"body\": \"World\"
-                    }
-                }
+          \"audience\": [
+            {
+              \"type\": \"email\",
+              \"value\": \"${WORKGRID_USERNAME}\"
             }
+          ],
+          \"category\": \"Test\",
+          \"summary\": {
+            \"title\": \"Hello\",
+            \"body\": \"World\"
+          }
         }
       }
     ]"
@@ -192,12 +183,12 @@ WORKGRID_USER_CLIENT_ID=<OMITTED>
 WORKGRID_USER_CLIENT_SECRET=<OMITTED>
 ```
 
-Similar to before when getting the token for the application, we will rerun the OAuth 2 token request with our new user client id and secret. This is necessary before we can retrieve a Smart Notification. Run the command below to retrieve the token.
+Before we can retrieve a notification we need to get an authentication token using an OAuth 2 client credentials grant. Run the command below to retrieve the token.
 
 ```shell
 curl --request POST \
      -u $WORKGRID_USER_CLIENT_ID:$WORKGRID_USER_CLIENT_SECRET \
-     --url https://auth.${WORKGRID_COMPANY_CODE}.workgrid.com/oauth2/token \
+     --url https://${WORKGRID_COMPANY_CODE}.workgrid.com/oauth2/token \
      --header 'Content-Type: application/x-www-form-urlencoded' \
      --data "client_id=${WORKGRID_USER_CLIENT_ID}" \
      --data "grant_type=client_credentials"
@@ -206,7 +197,7 @@ curl --request POST \
 The response will look something like this:
 
 ```json
-{"access_token":"<OMITTED>","expires_in":3600,"token_type":"Bearer"}
+{ "access_token": "<OMITTED>", "expires_in": 3600, "token_type": "Bearer" }
 ```
 
 Take the value of the `access_token` and store it in an environment variable named `WORKGRID_USER_CLIENT_ACCESS_TOKEN` by running a command like the following:
@@ -238,7 +229,7 @@ The response will look something like this:
 }
 ```
 
-Take the value of the `token` and store it in an environment variable named `WORKGRID_USER_TOKEN` by running a command like the following:
+Take the value of the `token` and store it in an environment variable named `WORKGRID_USER_TOKEN` by running a command liek the following:
 
 ```shell
 export WORKGRID_USER_TOKEN="<REPLACE-WITH-TOKEN>"
@@ -311,4 +302,4 @@ The response will look something like this:
 }
 ```
 
-Congratulations! You have delivered and retrieved your first Smart Notification in Workgrid. Please visit our next tutorial [Quick Start: Actioning and Processing Smart Notifications]() to learn how to create Smart Notifications that capture an action from a user.
+Congratulations! You have delivered and retrieved your first Smart Notification in Workgrid. Please visit our next tutorial [Quick Start: Actioning and Processing Smart Notifications](Quick-Start-Actioning-and-Processing-Smart-Notifications.md) to learn how to create Smart Notifications that capture an action from a user.
