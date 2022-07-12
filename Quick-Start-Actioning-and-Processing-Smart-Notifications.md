@@ -5,7 +5,7 @@ Welcome to our quick start guide on actioning and processing Workgrid Smart Noti
 # You will learn
 
 - How to action a Workgrid Smart Notification
-- How to mark a Worgrid Event event as processed
+- How to mark a Workgrid Event as processed
 
 # Prerequisites
 
@@ -198,7 +198,7 @@ The response will look something like this:
 }
 ```
 
-Now we can action on the user notification that we created earlier in the tutorial. Note the notification id returned above should form part of the URL
+Now we can action on the Smart Notification that we created earlier in the tutorial. Note the notification id returned above should form part of the URL
 
 Execute the following command:
 
