@@ -9,7 +9,7 @@ Welcome to our quick start guide on actioning and processing Workgrid Smart Noti
 
 # Prerequisites
 
-- You have completed [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications.md)
+- You have completed [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications)
 
 # Actioning on a Workgrid Smart Notification
 
@@ -284,4 +284,4 @@ You should get a response like the following:
 }
 ```
 
-Congratulations! You have obtained and updated the status on an unprocessed event
+Congratulations! You have obtained and updated the status on an unprocessed event.
