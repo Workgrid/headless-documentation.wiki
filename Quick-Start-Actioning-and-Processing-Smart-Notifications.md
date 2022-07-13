@@ -273,7 +273,7 @@ Now let's update the event status to `processed` by executing the `curl` command
 
 ```shell
 curl --request PUT \
-     --url https://${WORKGRID_COMPANY_CODE}.workgrid.com/v2/events/72d8c310-07fd-4774-a374-fd8c823d4525/status \
+     --url https://${WORKGRID_COMPANY_CODE}.workgrid.com/v2/events/31948b35-c594-43be-b1e4-07aef453e1a1/status \
      --header 'Content-Type: application/json' \
      --header "Authorization: Bearer ${WORKGRID_APP_CLIENT_ACCESS_TOKEN}" \
      --data "
