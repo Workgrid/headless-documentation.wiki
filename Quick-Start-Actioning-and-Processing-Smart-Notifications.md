@@ -237,7 +237,7 @@ Congratulations! You have delivered, retrieved and actioned a Smart Notification
 
 # Marking the Event as Processed
 
-Marking an event as `processed` is a critical step in the lifecycle of a Smart Notification. This lets Workgrid know that the app has successfully handled the event.
+Workgrid events provide apps the ability to determine what action a user undertook when actioning on a Smart Notification. This ensures that app developers can complete applicable business logic based on the event content. Workgrid provides the ability to receive events via webhook or polling. This tutorial focuses on receiving events via polling.
 
 Now let's get the unprocessed events by executing the `curl` command below:
 
