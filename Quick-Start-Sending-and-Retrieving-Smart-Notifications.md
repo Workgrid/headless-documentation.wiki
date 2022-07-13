@@ -311,4 +311,4 @@ The response will look something like this:
 }
 ```
 
-Congratulations! You have delivered and retrieved your first Smart Notification in Workgrid. Please visit our next tutorial [Quick Start: Actioning and Processing Smart Notifications]() to learn how to create Smart Notifications that capture an action from a user.
+Congratulations! You have delivered and retrieved your first Smart Notification in Workgrid. Please visit our next tutorial [Quick Start: Actioning and Processing Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Quick-Start-Actioning-and-Processing-Smart-Notifications) to learn how to create Smart Notifications that capture an action from a user.
