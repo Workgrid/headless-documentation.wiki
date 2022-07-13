@@ -13,13 +13,9 @@ Welcome to our quick start guide on actioning and processing Workgrid Smart Noti
 
 # Actioning on a Workgrid Smart Notification
 
-Now we will work through the process of actioning on a Smart Notification in Workgrid. Actions provide the mechanism to interact with your connector (and eventually the source system). Actions are buttons that may appear in the summary section or the detail section of a Smart Notification.
+Now we will work through the process of actioning on a Smart Notification in Workgrid. Actions provide the mechanism to interact with your app. Actions are buttons that may appear in the summary section or the detail section of a Smart Notification.
 
-You can find more information about Actioning on Smart Notifications and their capabilities [here](https://workgrid.force.com/support/s/article/Smart-Notifications).
-
-Within a terminal on your device verify that the env variables from the previous tutorial are available
-
-Let's confirm they are set on your environment. On a \*nix we can do that by running the command below:
+Within a terminal on your device verify that the env variables from the previous tutorial are available.
 
 ```shell
 $ env | grep WORKGRID_
@@ -108,7 +104,13 @@ You should get a response like the following:
 ]
 ```
 
-Now we can fetch the Smart Notification that we sent earlier in the tutorial. Execute the following command:
+If the response contains the following then you will be required to fetch a new app client token. See [WORKGRID_APP_CLIENT_ACCESS_TOKEN](Quick-Start-Sending-and-Retrieving-Smart-Notifications#sending-a-workgrid-smart-notification)
+
+```json
+{ "message": "Unauthorized" }
+```
+
+Now we can fetch the Smart Notification that we sent earlier in the tutorial by executing the following `curl` command:
 
 ```shell
 curl --request GET \
@@ -198,9 +200,13 @@ The response will look something like this:
 }
 ```
 
-Now we can action on the Smart Notification that we created earlier in the tutorial. Note the notification id returned above should form part of the URL
+If the response contains the following then you will be required to fetch a new app client token. See [WORKGRID_USER_CLIENT_ACCESS_TOKEN](Quick-Start-Sending-and-Retrieving-Smart-Notifications#sending-a-workgrid-smart-notification)
 
-Execute the following command:
+```json
+{ "message": "Unauthorized" }
+```
+
+Now we can action on the Smart Notification that we created earlier in the tutorial by executing the `curl` command below. Note the `notification.id` returned above should form part of the URL.
 
 ```shell
 curl --request POST \
@@ -229,7 +235,7 @@ Congratulations! You have delivered, retrieved and actioned a Smart Notification
 
 # Marking the Event as Processed
 
-Marking an event as processed is a critical step in the lifecycle of a smart notification. This lets Workgrid know that the connector has successfully handled the event.
+Marking an event as processed is a critical step in the lifecycle of a smart notification. This lets Workgrid know that the app has successfully handled the event.
 
 Now let's get the unprocessed events by executing the `curl` command below:
 
@@ -261,7 +267,7 @@ You should get a response like the following:
 }
 ```
 
-Now let's update the event status to `processed` by executing the `curl` command below. Note the eventId returned above should form part of the URL
+Now let's update the event status to `processed` by executing the `curl` command below. Note the `eventId` returned above should form part of the URL.
 
 ```shell
 curl --request PUT \
@@ -285,3 +291,5 @@ You should get a response like the following:
 ```
 
 Congratulations! You have obtained and updated the status on an unprocessed event.
+
+Please visit our next tutorial [Quick Start: Rendering Smart Notifications]() to learn how to render Smart Notifications for users to interact with.
