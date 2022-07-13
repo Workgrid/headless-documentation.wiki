@@ -4,16 +4,16 @@ Welcome to our quick start guide on sending and retrieving Workgrid Smart Notifi
 
 # You will learn
 
-* How to provision Workgrid app credentials
-* How to send a Workgrid Smart Notification
-* How to provision credentials for our client APIs
-* How to retrieve a Workgrid Smart Notification
+- How to provision Workgrid app credentials
+- How to send a Workgrid Smart Notification
+- How to provision credentials for our client APIs
+- How to retrieve a Workgrid Smart Notification
 
 # Prerequisites
 
-* You have access to a Workgrid tenant
-* You are an _Organization Admin_ in your Workgrid tenant
-* Have access to a terminal with `curl` available. Please note that the examples shown below use the Terminal app on MacOS.
+- You have access to a Workgrid tenant
+- You are an _Organization Admin_ in your Workgrid tenant
+- Have access to a terminal with `curl` available. Please note that the examples shown below use the Terminal app on MacOS.
 
 # Provisioning App Credentials
 
@@ -44,7 +44,7 @@ export WORKGRID_USERNAME=<REPLACE-WITH-YOUR-EMAIL-ADDRESS-FROM-YOUR-WORKGRID-PRO
 export WORKGRID_COMPANY_CODE=<REPLACE-WITH-YOUR-COMPANY-CODE>
 ```
 
-Let's confirm they are set on your environment. On a *nix we can do that by running the command below:
+Let's confirm they are set on your environment. On a \*nix we can do that by running the command below:
 
 ```shell
 $ env | grep WORKGRID_
@@ -68,7 +68,7 @@ curl --request POST \
 The response will look something like this:
 
 ```json
-{"access_token":"<OMITTED>","expires_in":3600,"token_type":"Bearer"}
+{ "access_token": "<OMITTED>", "expires_in": 3600, "token_type": "Bearer" }
 ```
 
 Take the value of the `access_token` and store it in an environment variable named `WORKGRID_APP_CLIENT_ACCESS_TOKEN` by running a command like the following:
@@ -206,7 +206,7 @@ curl --request POST \
 The response will look something like this:
 
 ```json
-{"access_token":"<OMITTED>","expires_in":3600,"token_type":"Bearer"}
+{ "access_token": "<OMITTED>", "expires_in": 3600, "token_type": "Bearer" }
 ```
 
 Take the value of the `access_token` and store it in an environment variable named `WORKGRID_USER_CLIENT_ACCESS_TOKEN` by running a command like the following:
@@ -311,4 +311,4 @@ The response will look something like this:
 }
 ```
 
-Congratulations! You have delivered and retrieved your first Smart Notification in Workgrid. Please visit our next tutorial [Quick Start: Actioning and Processing Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Quick-Start-Actioning-and-Processing-Smart-Notifications) to learn how to create Smart Notifications that capture an action from a user.
+Congratulations! You have delivered and retrieved your first Smart Notification in Workgrid. Please visit our next tutorial [Quick Start: Actioning and Processing Smart Notifications](Quick-Start-Actioning-and-Processing-Smart-Notifications) to learn how to create Smart Notifications that capture an action from a user.
