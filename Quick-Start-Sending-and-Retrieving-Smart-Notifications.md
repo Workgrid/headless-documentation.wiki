@@ -229,7 +229,7 @@ The response will look something like this:
 }
 ```
 
-Take the value of the `token` and store it in an environment variable named `WORKGRID_USER_TOKEN` by running a command liek the following:
+Take the value of the `token` and store it in an environment variable named `WORKGRID_USER_TOKEN` by running a command like the following:
 
 ```shell
 export WORKGRID_USER_TOKEN="<REPLACE-WITH-TOKEN>"
