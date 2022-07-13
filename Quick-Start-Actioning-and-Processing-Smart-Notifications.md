@@ -67,6 +67,7 @@ curl --request POST \
                         [
                             {
                                 \"type\":\"Action.Submit\",
+                                \"displayInSummary\":true,
                                 \"data\":
                                   {
                                     \"approve\":true
@@ -76,6 +77,7 @@ curl --request POST \
                             },
                             {
                                 \"type\":\"Action.Submit\",
+                                \"displayInSummary\":true,
                                 \"data\":
                                   {
                                     \"approve\":false
@@ -146,7 +148,7 @@ The response will look something like this:
           },
           "actionType": "primary",
           "title": "Approve",
-          "displayInSummary": false,
+          "displayInSummary": true,
           "causesValidation": true,
           "id": "Approve"
         },
@@ -157,7 +159,7 @@ The response will look something like this:
           },
           "actionType": "destructive",
           "title": "Reject",
-          "displayInSummary": false,
+          "displayInSummary": true,
           "causesValidation": true,
           "id": "Reject"
         }
@@ -200,7 +202,7 @@ The response will look something like this:
 }
 ```
 
-If the response contains the following then you will be required to fetch a new app client token. See [WORKGRID_USER_CLIENT_ACCESS_TOKEN](Quick-Start-Sending-and-Retrieving-Smart-Notifications#sending-a-workgrid-smart-notification)
+If the response contains the following then you will be required to fetch a new user client token. See [WORKGRID_USER_CLIENT_ACCESS_TOKEN](Quick-Start-Sending-and-Retrieving-Smart-Notifications#sending-a-workgrid-smart-notification)
 
 ```json
 { "message": "Unauthorized" }
@@ -235,7 +237,7 @@ Congratulations! You have delivered, retrieved and actioned a Smart Notification
 
 # Marking the Event as Processed
 
-Marking an event as processed is a critical step in the lifecycle of a smart notification. This lets Workgrid know that the app has successfully handled the event.
+Marking an event as `processed` is a critical step in the lifecycle of a Smart Notification. This lets Workgrid know that the app has successfully handled the event.
 
 Now let's get the unprocessed events by executing the `curl` command below:
 
