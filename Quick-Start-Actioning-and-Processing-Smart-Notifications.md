@@ -294,4 +294,4 @@ You should get a response like the following:
 
 Congratulations! You have obtained and updated the status on an unprocessed event.
 
-Please visit our next tutorial [Quick Start: Rendering Smart Notifications]() to learn how to render Smart Notifications for users to interact with.
+Please visit our next tutorial [Quick Start: Rendering Smart Notifications](Quick-Start-Rendering-Smart-Notifications) to learn how to render Smart Notifications for users to interact with.
