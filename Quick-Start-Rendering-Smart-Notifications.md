@@ -423,7 +423,7 @@ You should get a response like this:
 
 There are a number of properties at the top-level of a notification that are of particular importance when rendering a Smart Notification. Not all are discussed here, but we'll call a few out that will be part of the renderer in this tutorial. See the inline comments in the JSON sample below:
 
-```json
+```js
 {
   "notifications": [
     {
@@ -467,7 +467,7 @@ There are a number of properties at the top-level of a notification that are of 
       /* Title of the notification. */
       "title": {
         "type": "Title",
-        /* This is the first example of our rendering data structure. Renderable elements typically have a `children` property to be iterated over
+        /* This is the first example of our rendering data structure. Renderable elements typically have a `type` and typically a `children` property to be iterated over
         to process content that needs to be rendered */
         "children": [
           {
@@ -485,7 +485,7 @@ There are a number of properties at the top-level of a notification that are of 
       /* The body represents a brief textual summary of what the notification is. */
       "body": {
         "type": "Body",
-        /* Same as the Title above */
+        /* Same structure as the Title above */
         "children": [ /* omitted for brevity */ ]
       },
 
@@ -580,7 +580,7 @@ Near the bottom of the file you'll find a function named `retrieveNotifications`
     }
 ```
 
-This is where most of the code will go to create our render. As you can see above the `renderChildren` function calls `render`. As we progress through the tutorial you'll notice a lot of calls to `renderChildren` to facilitate recursively traversing the tree of Smart Notification components. Now let's get started.
+This is where most of the code will go to create our render. The `render` function has two main branches of code. The first block of code inside the `if` statement will serve to render the "root element" of our notification, the summary. The second branch is a `switch` statement that branches based on the node `type`. Each renderable component has a different `type` property. This allows us to determine what to render as the expectations and properties are different for each `type`. As you can see above the `renderChildren` function calls `render`. As we progress through the tutorial you'll notice a lot of calls to `renderChildren` to facilitate recursively traversing the tree of Smart Notification components. Now let's get started.
 
 ## Rendering who the notification is "from"
 
@@ -652,7 +652,7 @@ Place the code inside the `switch` statement as shown below:
 +            return h('h1.summary__title', renderChildren(node))
 ```
 
-Now you are probably thinking that if you switch over to your browser you'll see our title but you won't. Our `Title` node has a `children` property and we haven't added the code to render those pieces yet which we'll do now. We will now render the `paragraph` and `text` components by adding this code:
+Now you are probably thinking that if you switch over to your browser you will see our title, but you will not. Our `Title` node has a `children` property, and we have not added the code to render those pieces yet which we will do now. We will now render the `paragraph` and `text` components by adding this code:
 
 ```js
           case 'paragraph':
@@ -717,7 +717,7 @@ Now if you go over to your browser your notification should look like this:
 
 [[assets/quick-start-renderer-body-partial.png|alt=Summary with incorrect Body]]
 
-There's something wrong here. Not all of the information we sent in our notification is being displayed. This indicates that we're missing render methods for additional types of components. When we sent the notification in it included text that is supposed to be bold, italicized, hyperlinked as a list of items. Let's add each one of these in turn by using this code below:
+There's something wrong here. Not all of the information we sent in our notification is being displayed. This indicates that we're missing render methods for additional types of components. When we sent the notification in it included text that is supposed to be bold, italicized, hyperlinked and a list of items. Let's add each one of these in turn by using this code below:
 
 ```js
           case 'list':
@@ -749,13 +749,13 @@ Place this code in the `switch` statement as shown below:
 +            return h('a', {href: node.url}, renderChildren(node))
 ```
 
-With this block of code added we now have support for bold, italicized, links and lists in our renderer! Your notification should now look like this:
+With this block of code added we now have support for bold & italicized formatting, links and lists in our renderer! Your notification should now look like this:
 
 [[assets/quick-start-renderer-body.png|alt=Summary with Body]]
 
 ## Rendering the notification category
 
-We will now render the notification category. This will involve using the `category` property of the notification which is simple string value. The snippet of code we will be adding inside the `render` function is shown below:
+We will now render the notification category. This will involve using the `category` property of the notification which is a simple string value. The snippet of code we will be adding inside the `render` function is shown below:
 
 ```js
             h('div.summary__category', notification.category),
@@ -796,7 +796,7 @@ Place this code after the render of the category as shown below:
            )
 ```
 
-Now if you go over to your browser you'll notice that our actions haven't rendered. Like when we were rendering the body there are components that we haven't added code to render yet namely our `Action.Submit` and `Action.OpenUrl` action types. The code to add support for these action types is the following:
+Now if you go over to your browser you'll notice that our actions have not rendered. Like when we were rendering the body there are components that we have not added code to render yet namely our `Action.Submit` and `Action.OpenUrl` action types. The code to add support for these action types is the following:
 
 ```js
           case 'Action.Submit': {
@@ -942,7 +942,7 @@ Place the code inside the `switch` statement as shown below:
            // // Text Elements
 ```
 
-Now head over to your browser. You should see a new expandable element named details. Click the arrow to expand, and you'll notice it's empty. Our `Detail` node has a `children` property and we haven't added the code to render those pieces yet which we'll do now. We will now render the `ColumnSet`, `Column` and `TextBlock` components which this notification has by adding this code:
+Now head over to your browser. You should see a new expandable element named details. Click the arrow to expand, and you'll notice it's empty. Our `Detail` node has a `children` property, and we have not added the code to render those pieces yet which we'll do now. We will now render the `ColumnSet`, `Column` and `TextBlock` components which this notification has by adding this code:
 
 ```js
           case 'ColumnSet':
@@ -953,7 +953,7 @@ Now head over to your browser. You should see a new expandable element named det
             return h('div', renderChildren(node))
 ```
 
-Place the code insight the `switch` statement as shown below:
+Place the code inside the `switch` statement as shown below:
 
 ```udiff
            case 'Detail':
