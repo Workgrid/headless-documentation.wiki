@@ -2,12 +2,12 @@ The Workgrid Jobs API is the API that's used to manage the delivery and removal 
 
 [[assets/jobs-lifecycle.png|alt=Jobs Lifecycle]]
 
-| Lifecycle State | Description                                                                                                                                                    |
-|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Created         | This is the first state for a job immediately after a request is received. Workgrid has not started processing the request yet.                                |
-| Processing      | Workgrid has started to execute the job. For example, with a request to create smart notifications, Workgrid is actively delivering notifications to users.    |
+| Lifecycle State | Description                                                                                                                                                     |
+|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Created         | This is the first state for a job immediately after a request is received. Workgrid has not started processing the request yet.                                 |
+| Processing      | Workgrid has started to execute the job. For example, with a request to create smart notifications, Workgrid is actively delivering notifications to users.     |
 | Completed       | Workgrid has finished performing the work. For example, with a request to create smart notifications, Workgrid has completed delivering notifications to users. |
-| Error           | Workgrid was not able to successfully complete the job, though it may have been partially successful when attempting delivering notifications to users.        |
+| Error           | Workgrid was not able to successfully complete the job, though it may have been partially successful when attempting delivering notifications to users.         |
 
 In the context of Smart Notifications you will submit a job to either create or delete Smart Notifications. Every job that is created has a `jobId` that you can use to invoke the [GET Job](https://www.workgrid.com/docs/api/#operation/getJob) method in our API to retrieve the current status.
 
