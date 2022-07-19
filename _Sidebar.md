@@ -6,7 +6,7 @@
 # Reference
 
 1. [Jobs](https://github.com/Workgrid/headless-documentation/wiki/Reference-Jobs)
-2. [Smart Notifications]()
+2. [Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Reference-Smart-Notifications)
 
 # API Documentation
 
