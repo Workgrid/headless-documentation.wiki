@@ -138,4 +138,6 @@ In this flow once an approver takes action on an item, like approving a request,
 
 [[assets/smart-notifications-multiple-approvers-multiple-levels.png|alt=Multiple Approvers Multiple Levels]]
 
+### Steps
+
 This flow is a combination of the Single Approver with Multiple Levels of Approvers and Multiple Approvers with Single Approval/Rejection Required patterns. Conceptually each level of approvals follows the ‘multiple approvers’ pattern and if someone approves the transaction it follows the ‘single approver’ pattern in that a new smart notification creation request needs to be submitted to a group of approvers.
