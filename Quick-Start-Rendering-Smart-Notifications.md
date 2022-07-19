@@ -20,7 +20,7 @@ Welcome to our quick start guide on rendering Smart Notifications. This page wil
 
 In writing this quick start tutorial our goal is to focus on the Smart Notification concepts that are important to learn and not get bogged down on how we explicitly render the components. For this reason we're avoiding popular UI libraries and frameworks like Angular and React. Similarly, we're also avoiding using low-level JavaScript APIs (e.g. [createElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) and [createTextNode](https://developer.mozilla.org/en-US/docs/Web/API/Document/createTextNode)) to facilitate element creation as that'll distract from the learning objective.
 
-In this tutorial we'll be using a library called [hyperscript]() to facilitate the creation of HTML DOM elements. It provides just enough abstraction to not create a distraction and keep our focus on learning Smart Notification concepts.
+In this tutorial we'll be using a library called [hyperscript](https://github.com/hyperhype/hyperscript) to facilitate the creation of HTML DOM elements. It provides just enough abstraction to not create a distraction and keep our focus on learning Smart Notification concepts.
 
 # Environment Setup
 
@@ -584,7 +584,7 @@ This is where most of the code will go to create our render. The `render` functi
 
 ## Rendering who the notification is "from"
 
-We will now render who the notification came from. This will involve using the `from` property of the notification to render the `iconUrl` and `name` in our browser. The snippet of code we will be adding inside the `render` function is shown below:
+We will now render who the notification came from. This will involve using the `from` property of the notification to render the `iconUrl` and `name` in our browser. This is the first use of the [hyperscript](https://github.com/hyperhype/hyperscript) library. The `h` function from the hyperscript library below, outputs a DOM element we provide as well as any additional elements as children of it. The snippet of code we will be adding inside the `render` function is shown below:
 
 ```js
           return h('div.summary',
