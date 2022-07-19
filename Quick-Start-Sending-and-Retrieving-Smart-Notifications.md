@@ -33,7 +33,7 @@ Be sure to save the `clientId` and `clientSecret`. You will not be able to retri
 
 # Sending a Workgrid Smart Notification
 
-Now we will work through the process of sending a Smart Notification to yourself in Workgrid. Smart Notifications are a flexible framework to deliver content to Workgrid users. In this tutorial we will be sending a Smart Notification that only contains the minimal amount of content. You can find more information about Smart Notifications and their capabilities [here]().
+Now we will work through the process of sending a Smart Notification to yourself in Workgrid. Smart Notifications are a flexible framework to deliver content to Workgrid users. In this tutorial we will be sending a Smart Notification that only contains the minimal amount of content. You can find more information about Smart Notifications and their capabilities [here](Reference-Smart-Notifications).
 
 Now open a terminal on your device. We will be setting some environment variables so the commands below may need to be tailored to your platform if your shell isn't compatible with bash or zsh. To start we'll set environment variables for the app credentials, company code, and the user we want to send the notification to which is most likely yourself.
 
