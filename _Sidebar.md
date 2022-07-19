@@ -1,0 +1,8 @@
+# Quick Start Tutorials
+1. [Sending and Retrieving Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Quick-Start-Sending-and-Retrieving-Smart-Notifications)
+2. [Actioning and Processing Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Quick-Start-Actioning-and-Processing-Smart-Notifications)
+3. [Rendering Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Quick-Start-Rendering-Smart-Notifications)
+
+# API Documentation
+
+[API Reference](https://www.workgrid.com/docs/api)

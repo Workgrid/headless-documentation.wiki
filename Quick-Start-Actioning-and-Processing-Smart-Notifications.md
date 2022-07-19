@@ -15,7 +15,9 @@ Welcome to our quick start guide on actioning and processing Workgrid Smart Noti
 
 Now we will work through the process of actioning on a Smart Notification in Workgrid. Actions provide the mechanism to interact with your app. Actions are buttons that may appear in the summary section or the detail section of a Smart Notification.
 
-Within a terminal on your device verify that the env variables from the previous tutorial are available.
+# Environment Setup
+
+Now open a terminal on your device. Before we can proceed we need to make sure you still have your environment variables configured that were used in the prerequisite tutorial:
 
 ```shell
 $ env | grep WORKGRID_
@@ -28,6 +30,10 @@ WORKGRID_SPACE_ID=<OMITTED>
 WORKGRID_USER_CLIENT_ID=<OMITTED>
 WORKGRID_USER_CLIENT_SECRET=<OMITTED>
 ```
+
+If these variables are not set please revisit our [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications) to set them up.
+
+# Sending a Workgrid Smart Notification with Actions
 
 Now let's send a notification with actions to your Workgrid user by executing the `curl` command below:
 
