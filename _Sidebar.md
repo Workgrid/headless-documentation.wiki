@@ -4,9 +4,9 @@
 2. [Actioning and Processing Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Quick-Start-Actioning-and-Processing-Smart-Notifications)
 3. [Rendering Smart Notifications](https://github.com/Workgrid/headless-documentation/wiki/Quick-Start-Rendering-Smart-Notifications)
 
-# Example Smart Notifications
+# Sample Smart Notifications
 
-1. [Expense Report with actions](https://github.com/Workgrid/headless-documentation/wiki/Example-expense-report-with-actions)
+1. [Expense Report with actions](https://github.com/Workgrid/headless-documentation/wiki/Sample-expense-report-with-actions)
 
 # Reference
 

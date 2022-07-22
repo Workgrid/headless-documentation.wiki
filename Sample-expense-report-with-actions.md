@@ -1,4 +1,6 @@
-# Smart Notification
+# Expense Report with Actions Sample
+
+[[assets/example-expense-report-with-actions.png|alt=Expense Report with actions]]
 
 ```shell
 curl --request POST \
@@ -212,7 +214,3 @@ curl --request POST \
         }
     ]"
 ```
-
-# Rendered Smart Notification
-
-[[assets/example-expense-report-with-actions.png|alt=Expense Report with actions]]
