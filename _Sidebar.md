@@ -6,7 +6,7 @@
 
 # Sample Smart Notifications
 
-1. [Expense Report with actions](https://github.com/Workgrid/headless-documentation/wiki/Sample-expense-report-with-actions)
+1. [Samples](https://github.com/Workgrid/headless-documentation/wiki/Samples)
 
 # Reference
 
