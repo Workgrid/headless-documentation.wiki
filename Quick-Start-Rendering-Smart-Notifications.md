@@ -549,9 +549,9 @@ Before we get to building our renderer we will touch on a few items in this HTML
   const WORKGRID_USER_TOKEN = '<user-token>'
 ```
 
-Due to CORS ([Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)) we cannot dynamically fetch the user token so you'll have to periodically resort to the `curl` commands from the [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications) tutorial to get a token and update the `WORKGRID_USER_TOKEN` constant.
+Due to CORS ([Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)) we cannot dynamically fetch the user token so you will have to periodically resort to the `curl` commands from the [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications) tutorial to get a token and update the `WORKGRID_USER_TOKEN` constant.
 
-Near the bottom of the file you'll find a function named `retrieveNotifications`. This function will fetch the notifications you sent earlier in the tutorial. Further up in the HTML file you'll find a function named `createRenderer` as shown below:
+Near the bottom of the file you will find a function named `retrieveNotifications`. This function will fetch the notifications you sent earlier in the tutorial. Further up in the HTML file you will find a function named `createRenderer` as shown below:
 
 ```js
     function createRenderer(notification, {companyCode, spaceId, userToken, submitActionCallback}) {
@@ -580,7 +580,7 @@ Near the bottom of the file you'll find a function named `retrieveNotifications`
     }
 ```
 
-This is where most of the code will go to create our render. The `render` function has two main branches of code. The first block of code inside the `if` statement will serve to render the "root element" of our notification, the summary. The second branch is a `switch` statement that branches based on the node `type`. Each renderable component has a different `type` property. This allows us to determine what to render as the expectations and properties are different for each `type`. As you can see above the `renderChildren` function calls `render`. As we progress through the tutorial you'll notice a lot of calls to `renderChildren` to facilitate recursively traversing the tree of Smart Notification components. Now let's get started.
+This is where most of the code will go to create our renderer. The `render` function has two main branches of code. The first block of code inside the `if` statement will serve to render the "root element" of our notification, the summary. The second branch is a `switch` statement that branches based on the node `type`. Each renderable component has a different `type` property. This allows us to determine what to render as the expectations and properties are different for each `type`. As you can see above the `renderChildren` function calls `render`. As we progress through the tutorial you will notice a lot of calls to `renderChildren` to facilitate recursively traversing the tree of Smart Notification components. Now let's get started.
 
 ## Rendering who the notification is "from"
 
@@ -796,7 +796,7 @@ Place this code after the render of the category as shown below:
            )
 ```
 
-Now if you go over to your browser you'll notice that our actions have not rendered. Like when we were rendering the body there are components that we have not added code to render yet namely our `Action.Submit` and `Action.OpenUrl` action types. The code to add support for these action types is the following:
+Now if you go over to your browser you will notice that our actions have not rendered. Like when we were rendering the body there are components that we have not added code to render yet namely our `Action.Submit` and `Action.OpenUrl` action types. The code to add support for these action types is the following:
 
 ```js
           case 'Action.Submit': {
@@ -942,7 +942,7 @@ Place the code inside the `switch` statement as shown below:
            // // Text Elements
 ```
 
-Now head over to your browser. You should see a new expandable element named details. Click the arrow to expand, and you'll notice it's empty. Our `Detail` node has a `children` property, and we have not added the code to render those pieces yet which we'll do now. We will now render the `ColumnSet`, `Column` and `TextBlock` components which this notification has by adding this code:
+Now head over to your browser. You should see a new expandable element named details. Click the arrow to expand, and you will notice it's empty. Our `Detail` node has a `children` property, and we have not added the code to render those pieces yet which we'll do now. We will now render the `ColumnSet`, `Column` and `TextBlock` components which this notification has by adding this code:
 
 ```js
           case 'ColumnSet':
