@@ -17,7 +17,7 @@ render Microapps in your client.
 - You have familiarity with JavaScript and the HTML Document Object Model (DOM)
 - You have access to a `git` client in which to clone a repository to your local device
 - You have access to a text editor to edit HTML and JavaScript
-- An app has been installed in your Workgrid Space with the microapp component enabled
+- An app has been installed in your Workgrid Space with the Microapp component enabled
 
 # Before We Start
 
