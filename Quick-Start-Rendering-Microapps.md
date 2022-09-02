@@ -39,8 +39,6 @@ configured that were used in the prerequisite tutorial:
 
 ```shell
 $ env | grep WORKGRID_
-WORKGRID_APP_CLIENT_ID=<OMITTED>
-WORKGRID_APP_CLIENT_SECRET=<OMITTED>
 WORKGRID_USERNAME=<OMITTED>
 WORKGRID_COMPANY_CODE=<OMITTED>
 WORKGRID_APP_CLIENT_ACCESS_TOKEN=<OMITTED>
@@ -58,7 +56,7 @@ set them up.
 The best way to understand the structure components of a Microapp is to fetch the list of installed Microapps for your user from our API.
 
 Run the following `curl` command in your terminal to retrieve your list of installed Microapps. Remember you may need to
-refresh your OAuth 2 token if your credentials have expired.
+[refresh your OAuth 2 token](Quick-Start-Sending-and-Retrieving-Smart-Notifications#retrieving-a-workgrid-smart-notification) if your credentials have expired.
 
 ```shell
 curl --request GET \
@@ -227,7 +225,6 @@ Place this code below the `microappsBySource` map:
 
 +     const courier = new Courier({id: 'workgrid'})
 +
-      const SUMMARY_ID_PREFIX = 'app-'
 ```
 
 ## Microapp Rendering function
@@ -270,7 +267,7 @@ Here we use the `h` function to create an `iframe` DOM element. We initially pro
        }
 ```
 
-We will have one more function to implement, `buildSecurityOptions`. `iframe`s have a `sandbox` attribute that allows one to specify what can be done insight the frame. This implements a security best practice by ensuring the `iframe` only has access to the capabilities that are necessary for the application to function. When a user installs a custom app in Workgrid they can provide the list of `sandbox` capabilities their frame requires. This is returned in the `configuration.securityOptions` attribute as shown in the API response above. For more information on the `sandbox` at MDN [here](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#attr-sandbox). The code to construct these options is shown below:
+We will have one more function to implement, `buildSecurityOptions`. `iframe`s have a `sandbox` attribute that allows one to specify what can be done inside the frame. This implements a security best practice by ensuring the `iframe` only has access to the capabilities that are necessary for the application to function. When a user installs a custom app in Workgrid they can provide the list of `sandbox` capabilities their frame requires. This is returned in the `configuration.securityOptions` attribute as shown in the API response above. For more information on the `sandbox` at MDN [here](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#attr-sandbox). The code to construct these options is shown below:
 
 ```js
     function buildSecurityOptions(microapp) {
@@ -287,6 +284,22 @@ We append two options by default as it is expected that all frames will require 
 +
      /*
      We create an "instance" of a render so all items being rendered have access to the properties
+```
+
+Finally we need to add the `SUMMARY_ID_PREFIX` which is defined below:
+
+```js
+      const SUMMARY_ID_PREFIX = 'app-'
+```
+
+Place this code above the `renderMicroapp` function as shown below:
+
+```udiff
+      const courier = new Courier({id: 'workgrid'})
+
++      const SUMMARY_ID_PREFIX = 'app-'
+
+       function renderMicroapp(microapp) {
 ```
 
 Now that we have the rendering function in place we can proceed to implement the events using the instance of `Courier` we created.
@@ -309,7 +322,7 @@ We now have to implement three event handlers so a Microapp summary will properl
       })
 ```
 
-This code fetches the `iframe` DOM element (this `iframe` will be added to the DOM in a future step) by the `event.source` and sets the `display` style to `block`. This essentially will make the `iframe` DOM element visible on the page. Place this code below the closing bracket of the `renderMicroapp` function:
+This code fetches the `iframe` DOM element by the `event.source` (which is the `contentWindow` where the event originated) and sets the `display` style to `block`. This will make the `iframe` DOM element visible on the page. Place this code below the closing bracket of the `renderMicroapp` function:
 
 ```udiff
        function renderMicroapp(microapp) {
@@ -419,7 +432,7 @@ Place this code below the `import Courier` statement as shown below:
 +
 ```
 
-Now if you go over to your browser you should see at least one Microapp summary that is rendered. Remember you may need to refresh your OAuth 2 token if your credentials have expired.
+Now if you go over to your browser you should see at least one Microapp summary that is rendered. Remember you may need to [refresh your OAuth 2 token](Quick-Start-Sending-and-Retrieving-Smart-Notifications#retrieving-a-workgrid-smart-notification) if your credentials have expired.
 
 ### Optional Error Handling
 
@@ -623,6 +636,6 @@ Now if you go over to your browser. Trigger the action to show the detail in you
 
 [[assets/quick-start-microapp-renderer-detail.png|alt=Microapp Detail]]
 
-Remember you may need to refresh your OAuth 2 token if your credentials have expired.
+Remember you may need to [refresh your OAuth 2 token](Quick-Start-Sending-and-Retrieving-Smart-Notifications#retrieving-a-workgrid-smart-notification) if your credentials have expired.
 
 Congratulations! You have just built your first Microapp renderer.
