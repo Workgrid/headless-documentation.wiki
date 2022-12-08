@@ -45,44 +45,12 @@ The best way to understand the structural components of a Microapp is to fetch t
 Run the following `curl` command in your terminal to retrieve your list of installed JSON-based Microapps. Remember you may need to:
 
 - [refresh your OAuth 2 token](Quick-Start-Sending-and-Retrieving-Smart-Notifications#retrieving-a-workgrid-smart-notification) if your credentials have expired.
-- Install [jq](https://stedolan.github.io/jq/) as this is used to format our GraphQL queries
 
 ```shell
-jq -cn '
-  {
-    query: $query,
-    variables: {
-      spaceId: $spaceId
-    }
-  }' \
-  --arg query '
-  query appsQuery($spaceId: ID!) {
-    me {
-        space(spaceId: $spaceId) {
-            id,
-            apps {
-                edges {
-                    node {
-                            entrypoint,
-                            title
-                    }
-                },
-                pageInfo {
-                    hasNextPage
-                }
-
-            }
-        }
-    }
-  }
-' \
- --arg spaceId "${WORKGRID_SPACE_ID}" \
- | curl \
-  --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
- --header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
- --header "Content-Type: application/json" \
- --data @- \
- | jq -r '.'
+curl --location --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
+--header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
+--header 'Content-Type: application/json' \
+--data-raw '{"query":"query appsQuery($spaceId: ID!) { me { id, space(spaceId: $spaceId) { id, apps { edges { node { entrypoint, title } }, pageInfo { hasNextPage } } } } }", "variables":{"spaceId":"'"${WORKGRID_SPACE_ID}"'"}}'
 ```
 
 You should get a response like this:
@@ -110,6 +78,12 @@ You should get a response like this:
     }
   }
 }
+```
+
+Take the value of the `entrypoint` and store it in an environment variable named `WORKGRID_APP_ENTRYPOINT` by running a command like the following:
+
+```shell
+export WORKGRID_APP_ENTRYPOINT="<REPLACE-WITH-ENTRYPOINT>"
 ```
 
 ## JSON-based Microapp properties
@@ -148,33 +122,10 @@ JSON-based Microapps have a couple of properties that are of particular importan
 Now that we have a list of microapps and their initial entrypoint views, we can take those entrypoints and use them to render the apps' content. This can be done by executing a query similar to the one seen below.
 
 ```shell
-jq -cn '
-  {
-    query: $query,
-    variables: {
-      spaceId: $spaceId,
-      entrypoint: $entrypoint
-    }
-  }' \
-  --arg query '
-  query myAppView($spaceId: ID!, $entrypoint: String!, $data: JSONObject) {
-    me {
-        space(spaceId: $spaceId) {
-            appView(entrypoint: $entrypoint, data: $data) {
-                view
-            }
-        }
-    }
-  }
-' \
- --arg spaceId "${WORKGRID_SPACE_ID}" \
- --arg entrypoint "641c8a9d-466c-41e2-bf2a-c3031c6d1bce" \
- | curl \
-  --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
- --header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
- --header "Content-Type: application/json" \
- --data @- \
- | jq -r '.'
+curl --location --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
+--header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
+--header 'Content-Type: application/json' \
+--data-raw '{"query":"query myAppView($spaceId: ID!, $endpoint: String!, $data: JSONObject) { me { space(spaceId: $spaceId) { appView(endpoint: $endpoint, data: $data) { view } } } }","variables":{"spaceId":"'"${WORKGRID_SPACE_ID}"'","endpoint":"'"${WORKGRID_APP_ENTRYPOINT}"'"}}'
 ```
 
 You should get a response like this:
