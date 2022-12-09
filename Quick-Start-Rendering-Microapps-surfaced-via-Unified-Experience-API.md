@@ -1,11 +1,11 @@
 # Quick Start
 
-Welcome to our quick start guide on rendering JSON-based Microapps. This page will give you an introduction to how you can begin rendering Microapps in your client.
+Welcome to our quick start guide on Rendering Microapps surfaced via our Unified Experience API. This page will give you an introduction to how you can begin rendering Microapps in your client.
 
 # You will learn
 
-- The major structural components of a JSON-based Microapp
-- How to render a JSON-based Microapp View
+- The major structural components of a Microapp surfaced via our Unified Experience API
+- How to render a Microapp View
 
 # Prerequisites
 
@@ -14,7 +14,7 @@ Welcome to our quick start guide on rendering JSON-based Microapps. This page wi
 - You have familiarity with JavaScript and the HTML Document Object Model (DOM)
 - You have access to a `git` client in which to clone a repository to your local device
 - You have access to a text editor to edit HTML and JavaScript
-- A Workshop app has been installed in your Workgrid Space with the JSON-based Microapp component enabled
+- A Workshop app has been installed in your Workgrid Space with the Microapp component enabled
 
 # Before We Start
 
@@ -38,11 +38,11 @@ WORKGRID_USER_CLIENT_SECRET=<OMITTED
 
 If these variables are not set please revisit our [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications) to set them up.
 
-# Structural Components of a JSON-based Microapp
+# Structural Components of a Microapp
 
-The best way to understand the structural components of a Microapp is to fetch the list of installed Microapps for your user from our API.
+The best way to understand the structural components of a Microapp is to fetch the list of installed Microapps for your user from our Unified Experience API.
 
-Run the following `curl` command in your terminal to retrieve your list of installed JSON-based Microapps. Remember you may need to:
+Run the following `curl` command in your terminal to retrieve your list of installed Microapps. Remember you may need to:
 
 - [refresh your OAuth 2 token](Quick-Start-Sending-and-Retrieving-Smart-Notifications#retrieving-a-workgrid-smart-notification) if your credentials have expired.
 
@@ -86,9 +86,9 @@ Take the value of the `entrypoint` and store it in an environment variable named
 export WORKGRID_APP_ENTRYPOINT="<REPLACE-WITH-ENTRYPOINT>"
 ```
 
-## JSON-based Microapp properties
+## Microapp properties
 
-JSON-based Microapps have a couple of properties that are of particular importance when rendering. Not all are discussed here, but we will call a few out that will be part of the renderer in this tutorial. See the inline comments in the JSON sample below:
+Microapps have a couple of properties that are of particular importance when rendering. Not all are discussed here, but we will call a few out that will be part of the renderer in this tutorial. See the inline comments in the JSON sample below:
 
 ```js
 {
@@ -117,7 +117,7 @@ JSON-based Microapps have a couple of properties that are of particular importan
 }
 ```
 
-## Obtain a specific JSON-based Microapp view
+## Obtain a specific Microapp view
 
 Now that we have a list of microapps and their initial entrypoint views, we can take those entrypoints and use them to render the apps' content. This can be done by executing a query similar to the one seen below.
 
@@ -454,7 +454,7 @@ You should get a response like this:
 }
 ```
 
-# Rendering a JSON-based Microapp
+# Rendering a Microapp
 
 For the remainder of this tutorial we will be building our renderer. When we finish this section, our renderer will produce a view that looks similar to this (although the number and types of microapps may be different for you):
 
@@ -580,7 +580,7 @@ Now that we have the rendering function in place we can proceed to handling micr
 
 ## Microapp Interactivity Handling
 
-In order for JSON-based Microapps in Workgrid to function properly they need to communicate with our api to carry out actions such as:
+In order for Microapps in Workgrid to function properly they need to communicate with our api to carry out actions such as:
 
 - Navigation to another Microapp View
 - Submit content from a Microapp View
@@ -640,4 +640,4 @@ Place this code inside the body of the `adaptiveCard.onExecuteAction` function a
 
 Now if you go over to your browser, click on action button within the view, you should see a new Microapp view rendered. Remember you may need to [refresh your OAuth 2 token](Quick-Start-Sending-and-Retrieving-Smart-Notifications#retrieving-a-workgrid-smart-notification) if your credentials have expired.
 
-Congratulations! You have just built your first JSON-based Microapp renderer.
+Congratulations! You have just built your first Microapp renderer.
