@@ -18,4 +18,4 @@
 
 # API Documentation
 
-[API Reference](https://www.workgrid.com/docs/api)
+[API Reference](https://workgrid.github.io/api-docs/)
