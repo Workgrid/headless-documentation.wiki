@@ -570,9 +570,9 @@ Place this code inside the body of the `adaptiveCard.onExecuteAction` function a
       }
 ```
 
-This part is a bit complicated, but we'll walk through it. First let's discuss the `Action.ShowCard`. The `Action.ShowCard` type is triggered when clicking on the `Detail` button. Depending on the [ShowCard Config](https://learn.microsoft.com/en-us/adaptive-cards/rendering-cards/host-config#showcardconfig) this either triggers a modal window to be displayed with the additional notification information rendered or the additional notification information is rendered inline.
+This part is a bit complicated, but we'll walk through it. First let's discuss the `Action.ShowCard`. The `Action.ShowCard` type is triggered when clicking on the `Detail` button. Depending on the [ShowCard Config](https://learn.microsoft.com/en-us/adaptive-cards/rendering-cards/host-config#showcardconfig) this either triggers a `popup` modal window to be displayed with the additional notification information rendered or the additional notification information is rendered `inline`.
 
-#### Modal
+#### Popup
 
 [[assets/notification-detail-modal.png|alt=modal]]
 
