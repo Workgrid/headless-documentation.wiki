@@ -68,7 +68,11 @@ curl --request POST \
 The response will look something like this:
 
 ```json
-{ "access_token": "<OMITTED>", "expires_in": 3600, "token_type": "Bearer" }
+{
+  "access_token": "<OMITTED>",
+  "expires_in": 3600,
+  "token_type": "Bearer"
+}
 ```
 
 Take the value of the `access_token` and store it in an environment variable named `WORKGRID_APP_CLIENT_ACCESS_TOKEN` by running a command like the following:
@@ -206,7 +210,11 @@ curl --request POST \
 The response will look something like this:
 
 ```json
-{ "access_token": "<OMITTED>", "expires_in": 3600, "token_type": "Bearer" }
+{
+  "access_token": "<OMITTED>",
+  "expires_in": 3600,
+  "token_type": "Bearer"
+}
 ```
 
 Take the value of the `access_token` and store it in an environment variable named `WORKGRID_USER_CLIENT_ACCESS_TOKEN` by running a command like the following:
@@ -247,67 +255,137 @@ export WORKGRID_USER_TOKEN="<REPLACE-WITH-TOKEN>"
 Now we can fetch the Smart Notification that we sent earlier in the tutorial. Execute the following command:
 
 ```shell
-curl --request GET \
-     --url "https://${WORKGRID_COMPANY_CODE}.workgrid.com/v1/toknow?orderBy=date" \
-     --header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
-     --header 'Accept: application/vnd.com.workgrid.ast+json;version=1' \
-     --header "x-workgrid-space: ${WORKGRID_SPACE_ID}"
+curl --location --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
+--header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
+--header 'Content-Type: application/json' \
+--data-raw \
+  '{"query":"query notifications($spaceId: ID!, $input: NotificationsInput!) { me { space(spaceId: $spaceId) { notifications(first: 5, input: $input) { edges { node { id, view, location, expiresOn } },pageInfo { hasNextPage, endCursor } } } } }","variables":{"spaceId":"'"${WORKGRID_SPACE_ID}"'","input":{"location":"TOKNOW","filter":{"orderBy":"DATE"}}}}'
 ```
 
 The response will look something like this:
 
 ```json
 {
-  "notifications": [
-    {
-      "id": "87acc6ef-f909-4641-8b3c-f9a0b488566e",
-      "correlationId": "2ab3e645-cc24-434f-99a7-2016110625f4",
-      "priority": "informational",
-      "category": "Test",
-      "hiddenBefore": "2022-07-11T17:54:59.477Z",
-      "hiddenAfter": "2022-10-09T17:54:59.477Z",
-      "actionStatus": "none_taken",
-      "displayLifecycle": "simple",
-      "sortValue": "00009000300000000000000000001657562101",
-      "section": "toknow",
-      "isVisible": true,
-      "version": 3,
-      "actions": [],
-      "from": {
-        "name": "Quick Start App",
-        "iconUrl": "https://via.placeholder.com/64x64.png"
-      },
-      "isDeletable": true,
-      "title": {
-        "type": "Title",
-        "children": [
-          {
-            "type": "paragraph",
-            "children": [
-              {
-                "type": "text",
-                "value": "Hello"
+  "data": {
+    "me": {
+      "id": "84492f1d-a5b0-4ea6-8ac8-3eb7e5163d5b",
+      "space": {
+        "notifications": {
+          "edges": [
+            {
+              "node": {
+                "id": "d1eb0a89-d47d-42cf-8707-840ba34280c6",
+                "view": {
+                  "type": "AdaptiveCard",
+                  "version": "1.3",
+                  "body": [
+                    {
+                      "type": "Container",
+                      "id": "summaryHeading",
+                      "items": [
+                        {
+                          "type": "ColumnSet",
+                          "separator": true,
+                          "columns": [
+                            {
+                              "type": "Column",
+                              "width": "auto",
+                              "items": [
+                                {
+                                  "type": "Image",
+                                  "size": "small",
+                                  "altText": "Quick Start App",
+                                  "url": "https://via.placeholder.com/64x64.png"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "Column",
+                              "width": "stretch",
+                              "items": [
+                                {
+                                  "type": "ColumnSet",
+                                  "columns": [
+                                    {
+                                      "type": "Column",
+                                      "items": [
+                                        {
+                                          "type": "TextBlock",
+                                          "text": "Quick Start App"
+                                        },
+                                        {
+                                          "type": "TextBlock",
+                                          "text": "Test",
+                                          "spacing": "None",
+                                          "size": "Small",
+                                          "weight": "Lighter",
+                                          "color": "default"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "Column",
+                              "width": "auto",
+                              "items": [
+                                {
+                                  "type": "TextBlock",
+                                  "text": "{{DATE(2023-03-20T10:49:13Z, SHORT)}}",
+                                  "horizontalAlignment": "Right",
+                                  "size": "Small",
+                                  "weight": "Lighter",
+                                  "color": "default"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Container",
+                      "id": "summaryBody",
+                      "items": [
+                        {
+                          "type": "TextBlock",
+                          "wrap": true,
+                          "weight": "bolder",
+                          "size": "medium",
+                          "spacing": "default",
+                          "separator": false,
+                          "text": "Hello"
+                        },
+                        {
+                          "wrap": true,
+                          "separator": false,
+                          "spacing": "default",
+                          "size": "medium",
+                          "weight": "default",
+                          "color": "default",
+                          "type": "TextBlock",
+                          "text": "World!\n"
+                        }
+                      ]
+                    }
+                  ],
+                  "actions": []
+                },
+                "location": "TOKNOW",
+                "expiresOn": "2023-06-18T10:49:13Z"
               }
-            ]
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
           }
-        ]
-      },
-      "body": {
-        "type": "Body",
-        "children": [
-          {
-            "type": "paragraph",
-            "children": [
-              {
-                "type": "text",
-                "value": "World"
-              }
-            ]
-          }
-        ]
+        }
       }
     }
-  ]
+  }
 }
 ```
 
