@@ -338,7 +338,7 @@ You should get a response like this:
                             },
                             "style": "positive",
                             "associatedInputs": "Auto",
-                            "type": "Action.Submit"
+                            "type": "Action.Execute"
                           },
                           {
                             "title": "Go to Workgrid",
@@ -437,9 +437,9 @@ There are two files in this folder: `index-start.html` and `index-complete.html`
 Before we get to building our renderer we will touch on a few items in this HTML file that will help set the stage for the builder. First and foremost we have a few constants to set namely your `WORKGRID_COMPANY_CODE`, `WORKGRID_SPACE_ID`, and `WORKGRID_USER_TOKEN`. They are grouped together like this in the file:
 
 ```js
-const WORKGRID_COMPANY_CODE = "<company-code>";
-const WORKGRID_SPACE_ID = "<space-id>";
-const WORKGRID_USER_TOKEN = "<user-token>";
+const WORKGRID_COMPANY_CODE = '<company-code>';
+const WORKGRID_SPACE_ID = '<space-id>';
+const WORKGRID_USER_TOKEN = '<user-token>';
 ```
 
 Due to CORS ([Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)) we cannot dynamically fetch the user token so you will have to periodically resort to the `curl` commands from the [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications) tutorial to get a token and update the `WORKGRID_USER_TOKEN` constant.
@@ -463,7 +463,7 @@ The `renderNotification` is where we will accomplish three major tasks. The firs
 Here is the code of the `renderNotification` function to implement these two tasks:
 
 ```js
-const container = h("div.notification-container", {
+const container = h('div.notification-container', {
   id: node.id,
 });
 
@@ -474,7 +474,7 @@ container.append(adaptiveCard.render());
 
 if (node.isDeletable) {
   container.append(
-    h("button.btn.delete", { onclick: deleteHandler }, "Delete")
+    h('button.btn.delete', { onclick: deleteHandler }, 'Delete')
   );
 }
 
@@ -523,19 +523,20 @@ We now have to implement an event handler so a Notification will properly render
 // whenever an action is clicked in the card
 adaptiveCard.onExecuteAction = async function (action) {
   // Action.type is returning undefined. For now use direct path
-  if (action._propertyBag.type === "Action.ShowCard") {
-    const modalContent = document.getElementsByClassName("modal-content")[0];
+  if (action._propertyBag.type === 'Action.ShowCard') {
+    const modalContent =
+      document.getElementsByClassName('modal-content')[0];
     // Render the card, associated to the action, to an HTML element and append to DOM
-    modalContent.innerHTML = "";
+    modalContent.innerHTML = '';
     modalContent.append(action.card.render());
     // Display the Modal
-    modalContainer.style.display = "block";
-  } else if (action._propertyBag.type === "Action.OpenUrl") {
-    modalContainer.style.display = "none";
+    modalContainer.style.display = 'block';
+  } else if (action._propertyBag.type === 'Action.OpenUrl') {
+    modalContainer.style.display = 'none';
     window.open(action.url);
-  } else if (action._propertyBag.type === "Action.Submit") {
+  } else {
     // Hide the Modal
-    modalContainer.style.display = "none";
+    modalContainer.style.display = 'none';
     if (action.data) {
       await submitActionHandler(notificationId, action.data);
     }
@@ -558,7 +559,7 @@ Place this code inside the body of the `adaptiveCard.onExecuteAction` function a
 +       } else if (action._propertyBag.type === "Action.OpenUrl") {
 +         modalContainer.style.display = "none";
 +         window.open(action.url);
-+       } else if (action._propertyBag.type === "Action.Submit") {
++       } else {
 +       // Hide the Modal
 +         modalContainer.style.display = "none";
 +         if (action.data) {
@@ -579,6 +580,6 @@ This part is a bit complicated, but we'll walk through it. First let's discuss t
 
 [[assets/notification-detail-inline.png|alt=inline]]
 
-Next we handle the `Action.OpenUrl` which simply opens up the url in a new window. Finally we handle the `Action.Submit`. In this case the handler (the function named `submitActionHandler`) is making an API call to our endpoint to "action" that notification as you learned in the [Quick Start Actioning and Processing Smart Notifications](Quick-Start-Actioning-and-Processing-Smart-Notifications) tutorial. If the API call is successful it invokes the `removeNotificationCallback` which would remove that notification from your view.
+Next we handle the `Action.OpenUrl` which simply opens up the url in a new window. Finally we handle the submission of data back to Workgrid. In this case the handler (the function named `submitActionHandler`) is making an API call to our endpoint to "action" that notification as you learned in the [Quick Start Actioning and Processing Smart Notifications](Quick-Start-Actioning-and-Processing-Smart-Notifications) tutorial. If the API call is successful it invokes the `removeNotificationCallback` which would remove that notification from your view.
 
 Congratulations! You have just built your first Smart Notification renderer. There are many more component types, and nuances to building a production-ready renderer. Please visit our documentation [here]() for all our component types and their properties.
