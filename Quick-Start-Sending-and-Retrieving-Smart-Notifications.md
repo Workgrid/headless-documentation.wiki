@@ -173,7 +173,8 @@ Be sure to save the `clientId` and `clientSecret`. You will not be able to retri
 
 Now we'll work through the process of retrieving the notification that you sent to yourself earlier in the tutorial. Before we can retrieve a Smart Notification we need to grab the id of the Space that you'll be using for this tutorial. In your browser navigate to the Spaces section by clicking on the "Spaces" navigation item.
 
-[[assets/spaces-navigation-item.png|alt=Spaces navigation item]]
+<img width="578" alt="spaces navigation item" src="https://user-images.githubusercontent.com/30676203/226614344-80981c5d-69b5-4272-ab7e-84cdb0bead35.png">
+
 
 Find the space you'd like to use in the list and click the "pencil icon" to the right of the space name. Once on the edit screen for the space you can find the space id as shown below:
 
