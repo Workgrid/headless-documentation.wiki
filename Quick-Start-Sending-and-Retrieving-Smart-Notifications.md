@@ -131,7 +131,7 @@ You should get a response like the following:
 ]
 ```
 
-The `jobStatus` of `processing` means Workgrid is now processing your request to send a Smart Notification. If you would like to see the status of this job and confirm it has been completed run the following command in your terminal by adding the `jobId` after the `/v2/jobs` in the URL.
+The `jobStatus` of `processing` means Workgrid is now processing your request to send a Smart Notification. If you would like to see the status of this job and confirm it has been completed run the following command in your terminal. Note the `jobId` returned above should form part of the URL.
 
 ```shell
 curl --request GET \
@@ -174,7 +174,6 @@ Be sure to save the `clientId` and `clientSecret`. You will not be able to retri
 Now we'll work through the process of retrieving the notification that you sent to yourself earlier in the tutorial. Before we can retrieve a Smart Notification we need to grab the id of the Space that you'll be using for this tutorial. In your browser navigate to the Spaces section by clicking on the "Spaces" navigation item.
 
 <img width="578" alt="spaces navigation item" src="https://user-images.githubusercontent.com/30676203/226614344-80981c5d-69b5-4272-ab7e-84cdb0bead35.png">
-
 
 Find the space you'd like to use in the list and click the "pencil icon" to the right of the space name. Once on the edit screen for the space you can find the space id as shown below:
 
@@ -256,137 +255,67 @@ export WORKGRID_USER_TOKEN="<REPLACE-WITH-TOKEN>"
 Now we can fetch the Smart Notification that we sent earlier in the tutorial. Execute the following command:
 
 ```shell
-curl --location --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
---header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
---header 'Content-Type: application/json' \
---data-raw \
-  '{"query":"query notifications($spaceId: ID!, $input: NotificationsInput!) { me { space(spaceId: $spaceId) { notifications(first: 5, input: $input) { edges { node { id, view, location, expiresOn } },pageInfo { hasNextPage, endCursor } } } } }","variables":{"spaceId":"'"${WORKGRID_SPACE_ID}"'","input":{"location":"TOKNOW","filter":{"orderBy":"DATE"}}}}'
+curl --request GET \
+ --url "https://${WORKGRID_COMPANY_CODE}.workgrid.com/v1/toknow?orderBy=date" \
+ --header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
+ --header 'Accept: application/vnd.com.workgrid.ast+json;version=1' \
+ --header "x-workgrid-space: ${WORKGRID_SPACE_ID}"
 ```
 
 The response will look something like this:
 
 ```json
 {
-  "data": {
-    "me": {
-      "id": "84492f1d-a5b0-4ea6-8ac8-3eb7e5163d5b",
-      "space": {
-        "notifications": {
-          "edges": [
-            {
-              "node": {
-                "id": "d1eb0a89-d47d-42cf-8707-840ba34280c6",
-                "view": {
-                  "type": "AdaptiveCard",
-                  "version": "1.3",
-                  "body": [
-                    {
-                      "type": "Container",
-                      "id": "summaryHeading",
-                      "items": [
-                        {
-                          "type": "ColumnSet",
-                          "separator": true,
-                          "columns": [
-                            {
-                              "type": "Column",
-                              "width": "auto",
-                              "items": [
-                                {
-                                  "type": "Image",
-                                  "size": "small",
-                                  "altText": "Quick Start App",
-                                  "url": "https://via.placeholder.com/64x64.png"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "Column",
-                              "width": "stretch",
-                              "items": [
-                                {
-                                  "type": "ColumnSet",
-                                  "columns": [
-                                    {
-                                      "type": "Column",
-                                      "items": [
-                                        {
-                                          "type": "TextBlock",
-                                          "text": "Quick Start App"
-                                        },
-                                        {
-                                          "type": "TextBlock",
-                                          "text": "Test",
-                                          "spacing": "None",
-                                          "size": "Small",
-                                          "weight": "Lighter",
-                                          "color": "default"
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "Column",
-                              "width": "auto",
-                              "items": [
-                                {
-                                  "type": "TextBlock",
-                                  "text": "{{DATE(2023-03-20T10:49:13Z, SHORT)}}",
-                                  "horizontalAlignment": "Right",
-                                  "size": "Small",
-                                  "weight": "Lighter",
-                                  "color": "default"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "Container",
-                      "id": "summaryBody",
-                      "items": [
-                        {
-                          "type": "TextBlock",
-                          "wrap": true,
-                          "weight": "bolder",
-                          "size": "medium",
-                          "spacing": "default",
-                          "separator": false,
-                          "text": "Hello"
-                        },
-                        {
-                          "wrap": true,
-                          "separator": false,
-                          "spacing": "default",
-                          "size": "medium",
-                          "weight": "default",
-                          "color": "default",
-                          "type": "TextBlock",
-                          "text": "World!\n"
-                        }
-                      ]
-                    }
-                  ],
-                  "actions": []
-                },
-                "location": "TOKNOW",
-                "expiresOn": "2023-06-18T10:49:13Z"
+  "notifications": [
+    {
+      "id": "87acc6ef-f909-4641-8b3c-f9a0b488566e",
+      "correlationId": "2ab3e645-cc24-434f-99a7-2016110625f4",
+      "priority": "informational",
+      "category": "Test",
+      "hiddenBefore": "2022-07-11T17:54:59.477Z",
+      "hiddenAfter": "2022-10-09T17:54:59.477Z",
+      "actionStatus": "none_taken",
+      "displayLifecycle": "simple",
+      "sortValue": "00009000300000000000000000001657562101",
+      "section": "toknow",
+      "isVisible": true,
+      "version": 3,
+      "actions": [],
+      "from": {
+        "name": "Quick Start App",
+        "iconUrl": "https://via.placeholder.com/64x64.png"
+      },
+      "isDeletable": true,
+      "title": {
+        "type": "Title",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Hello"
               }
-            }
-          ],
-          "pageInfo": {
-            "hasNextPage": false,
-            "endCursor": null
+            ]
           }
-        }
+        ]
+      },
+      "body": {
+        "type": "Body",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "World"
+              }
+            ]
+          }
+        ]
       }
     }
-  }
+  ]
 }
 ```
 

@@ -121,198 +121,90 @@ If the response contains the following then you will be required to fetch a new 
 Now we can fetch the Smart Notification that we sent earlier in the tutorial by executing the following `curl` command:
 
 ```shell
-curl --location --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
---header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
---header 'Content-Type: application/json' \
---data-raw \
-  '{"query":"query notifications($spaceId: ID!, $input: NotificationsInput!) { me { space(spaceId: $spaceId) { notifications(first: 5, input: $input) { edges { node { id, view, location, expiresOn } },pageInfo { hasNextPage, endCursor } } } } }","variables":{"spaceId":"'"${WORKGRID_SPACE_ID}"'","input":{"location":"TODO","filter":{"orderBy":"DATE"}}}}'
+curl --request GET \
+     --url "https://${WORKGRID_COMPANY_CODE}.workgrid.com/v1/todo?orderBy=date" \
+     --header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
+     --header 'Accept: application/vnd.com.workgrid.ast+json;version=1' \
+     --header "x-workgrid-space: ${WORKGRID_SPACE_ID}"
 ```
 
 The response will look something like this:
 
 ```json
 {
-  "data": {
-    "me": {
-      "id": "84492f1d-a5b0-4ea6-8ac8-3eb7e5163d5b",
-      "space": {
-        "notifications": {
-          "edges": [
-            {
-              "node": {
-                "id": "369fcdec-bd53-46f8-8fcd-a3911a4344a1",
-                "view": {
-                  "type": "AdaptiveCard",
-                  "version": "1.3",
-                  "body": [
-                    {
-                      "type": "Container",
-                      "id": "summaryHeading",
-                      "items": [
-                        {
-                          "type": "ColumnSet",
-                          "separator": true,
-                          "columns": [
-                            {
-                              "type": "Column",
-                              "width": "auto",
-                              "items": [
-                                {
-                                  "type": "Image",
-                                  "size": "small",
-                                  "altText": "Quick Start App",
-                                  "url": "https://via.placeholder.com/64x64.png"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "Column",
-                              "width": "stretch",
-                              "items": [
-                                {
-                                  "type": "ColumnSet",
-                                  "columns": [
-                                    {
-                                      "type": "Column",
-                                      "items": [
-                                        {
-                                          "type": "TextBlock",
-                                          "text": "Quick Start App"
-                                        },
-                                        {
-                                          "type": "TextBlock",
-                                          "text": "Test",
-                                          "spacing": "None",
-                                          "size": "Small",
-                                          "weight": "Lighter",
-                                          "color": "default"
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "Column",
-                              "width": "auto",
-                              "items": [
-                                {
-                                  "type": "TextBlock",
-                                  "text": "{{DATE(2023-03-20T10:56:11Z, SHORT)}}",
-                                  "horizontalAlignment": "Right",
-                                  "size": "Small",
-                                  "weight": "Lighter",
-                                  "color": "default"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "Container",
-                      "id": "summaryBody",
-                      "items": [
-                        {
-                          "type": "TextBlock",
-                          "wrap": true,
-                          "weight": "bolder",
-                          "size": "medium",
-                          "spacing": "default",
-                          "separator": false,
-                          "text": "Hello"
-                        },
-                        {
-                          "wrap": true,
-                          "separator": false,
-                          "spacing": "default",
-                          "size": "medium",
-                          "weight": "default",
-                          "color": "default",
-                          "type": "TextBlock",
-                          "text": "World!\n"
-                        }
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "title": "Approve",
-                      "data": {
-                        "data": {
-                          "workgridActionableDataId": "db886683-736c-41c9-86e8-85955d65f966"
-                        }
-                      },
-                      "style": "positive",
-                      "associatedInputs": "Auto",
-                      "type": "Action.Execute",
-                      "verb": "submit"
-                    },
-                    {
-                      "title": "Reject",
-                      "data": {
-                        "data": {
-                          "workgridActionableDataId": "0007c283-df3d-429f-9e82-b3bf083453fb"
-                        }
-                      },
-                      "style": "default",
-                      "associatedInputs": "Auto",
-                      "type": "Action.Execute",
-                      "verb": "submit"
-                    },
-                    {
-                      "type": "Action.ShowCard",
-                      "id": "detailShowCardAction",
-                      "title": "Detail",
-                      "card": {
-                        "type": "AdaptiveCard",
-                        "version": "1.3",
-                        "body": [],
-                        "actions": [
-                          {
-                            "title": "Approve",
-                            "data": {
-                              "data": {
-                                "workgridActionableDataId": "db886683-736c-41c9-86e8-85955d65f966"
-                              }
-                            },
-                            "style": "positive",
-                            "associatedInputs": "Auto",
-                            "type": "Action.Execute",
-                            "verb": "submit"
-                          },
-                          {
-                            "title": "Reject",
-                            "data": {
-                              "data": {
-                                "workgridActionableDataId": "0007c283-df3d-429f-9e82-b3bf083453fb"
-                              }
-                            },
-                            "style": "default",
-                            "associatedInputs": "Auto",
-                            "type": "Action.Execute",
-                            "verb": "submit"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                },
-                "location": "TODO",
-                "expiresOn": "2023-06-18T10:56:11Z"
-              }
-            }
-          ],
-          "pageInfo": {
-            "hasNextPage": false,
-            "endCursor": null
-          }
+  "notifications": [
+    {
+      "id": "c6cf65ef-bb01-442d-b449-9b2943ab2d03",
+      "correlationId": "4c930f6a-c6ab-45eb-9f15-309926d0f72a",
+      "priority": "informational",
+      "category": "Test",
+      "hiddenBefore": "2022-07-12T13:27:45.876Z",
+      "hiddenAfter": "2022-10-10T13:27:45.876Z",
+      "actionStatus": "none_taken",
+      "displayLifecycle": "simple",
+      "sortValue": "00009000300000000000000000001657632467",
+      "section": "todo",
+      "isVisible": true,
+      "version": 3,
+      "actions": [
+        {
+          "type": "Action.Submit",
+          "data": {
+            "workgridActionableDataId": "02e32eb8-6547-4a25-8356-9cd62b762fec"
+          },
+          "actionType": "primary",
+          "title": "Approve",
+          "displayInSummary": true,
+          "causesValidation": true,
+          "id": "Approve"
+        },
+        {
+          "type": "Action.Submit",
+          "data": {
+            "workgridActionableDataId": "45b2fca1-1e8e-47fc-93f1-3b53373308c3"
+          },
+          "actionType": "destructive",
+          "title": "Reject",
+          "displayInSummary": true,
+          "causesValidation": true,
+          "id": "Reject"
         }
+      ],
+      "from": {
+        "name": "Testing",
+        "iconUrl": "https://via.placeholder.com/64x64.png"
+      },
+      "isDeletable": true,
+      "title": {
+        "type": "Title",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Hello"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "type": "Body",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "World"
+              }
+            ]
+          }
+        ]
       }
     }
-  }
+  ]
 }
 ```
 
@@ -322,24 +214,29 @@ If the response contains the following then you will be required to fetch a new 
 { "message": "Unauthorized" }
 ```
 
-Now we can action on the Smart Notification that we created earlier in the tutorial by executing the `curl` command below. Note the `node.id` and `Action.data` returned above should form part of the Input params.
+Now we can action on the Smart Notification that we created earlier in the tutorial by executing the `curl` command below. Note the `notification.id` returned above should form part of the URL.
 
 ```shell
-curl --location --request POST "https://${WORKGRID_COMPANY_CODE}.workgrid.com/graphql" \
---header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
---header 'Content-Type: application/json' \
---data-raw \
-  '{"operationName":"actionNotification","variables":{"input":{"spaceId":"'"${WORKGRID_SPACE_ID}"'","notificationId":"369fcdec-bd53-46f8-8fcd-a3911a4344a1","data":{"data":{"workgridActionableDataId":"db886683-736c-41c9-86e8-85955d65f966"}}}},"query":"mutation actionNotification($input: ActionNotificationInput!) {\n actionNotification(input: $input)\n}"}'
+curl --request POST \
+     --url "https://${WORKGRID_COMPANY_CODE}.workgrid.com/v1/usernotifications/c6cf65ef-bb01-442d-b449-9b2943ab2d03/action" \
+     --header "Authorization: Bearer ${WORKGRID_USER_TOKEN}" \
+     --header 'Content-Type: application/json' \
+     --header "x-workgrid-space: ${WORKGRID_SPACE_ID}" \
+     --data "
+        {
+          \"type\": \"Action.Submit\",
+          \"data\":
+            {
+              \"workgridActionableDataId\": \"02e32eb8-6547-4a25-8356-9cd62b762fec\"
+            }
+        }
+      "
 ```
 
 You should get a response like the following:
 
 ```json
-{
-  "data": {
-    "actionNotification": "369fcdec-bd53-46f8-8fcd-a3911a4344a1"
-  }
-}
+{ "status": "success", "data": null }
 ```
 
 Congratulations! You have delivered, retrieved and actioned a Smart Notification in Workgrid. Next step is to update the event as processed.
@@ -403,4 +300,4 @@ You should get a response like the following:
 
 Congratulations! You have obtained and updated the status on an unprocessed event.
 
-Please visit our next tutorial [Quick Start: Rendering Smart Notifications](Quick-Start-Rendering-Smart-Notifications-surfaced-via-Unified-Experience-API) to learn how to render Smart Notifications for users to interact with.
+Please visit our next tutorial [Quick Start: Rendering Smart Notifications](Quick-Start-Rendering-Smart-Notifications) to learn how to render Smart Notifications for users to interact with.

@@ -544,9 +544,9 @@ There are two files in this folder: `index-start.html` and `index-complete.html`
 Before we get to building our renderer we will touch on a few items in this HTML file that will help set the stage for the builder. First and foremost we have a few constants to set namely your `WORKGRID_COMPANY_CODE`, `WORKGRID_SPACE_ID`, and `WORKGRID_USER_TOKEN`. They are grouped together like this in the file:
 
 ```js
-  const WORKGRID_COMPANY_CODE = '<company-code>'
-  const WORKGRID_SPACE_ID = '<space-id>'
-  const WORKGRID_USER_TOKEN = '<user-token>'
+const WORKGRID_COMPANY_CODE = '<company-code>';
+const WORKGRID_SPACE_ID = '<space-id>';
+const WORKGRID_USER_TOKEN = '<user-token>';
 ```
 
 Due to CORS ([Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)) we cannot dynamically fetch the user token so you will have to periodically resort to the `curl` commands from the [Quick Start:Sending and Retrieving Smart Notifications](Quick-Start-Sending-and-Retrieving-Smart-Notifications) tutorial to get a token and update the `WORKGRID_USER_TOKEN` constant.
@@ -554,30 +554,34 @@ Due to CORS ([Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US
 Near the bottom of the file you will find a function named `retrieveNotifications`. This function will fetch the notifications you sent earlier in the tutorial. Further up in the HTML file you will find a function named `createRenderer` as shown below:
 
 ```js
-    function createRenderer(notification, {companyCode, spaceId, userToken, submitActionCallback}) {
-      function render(node) {
-        if (isRootOfNotification(node)) {
-        }
-
-        switch (node.type) {
-          // Non-leaf nodes
-          // ================================================================
-
-          // // Text Elements
-          // // ================================================================
-
-          // // Leaf nodes
-          // // ================================================================
-
-        }
-      }
-
-      function renderChildren(node) {
-        return node.children.map(node => render(node))
-      }
-
-      return node => render(node)
+function createRenderer(
+  notification,
+  { companyCode, spaceId, userToken, submitActionCallback }
+) {
+  function render(node) {
+    if (isRootOfNotification(node)) {
     }
+
+    switch (
+      node.type
+      // Non-leaf nodes
+      // ================================================================
+
+      // // Text Elements
+      // // ================================================================
+
+      // // Leaf nodes
+      // // ================================================================
+    ) {
+    }
+  }
+
+  function renderChildren(node) {
+    return node.children.map((node) => render(node));
+  }
+
+  return (node) => render(node);
+}
 ```
 
 This is where most of the code will go to create our renderer. The `render` function has two main branches of code. The first block of code inside the `if` statement will serve to render the "root element" of our notification, the summary. The second branch is a `switch` statement that branches based on the node `type`. Each renderable component has a different `type` property. This allows us to determine what to render as the expectations and properties are different for each `type`. As you can see above the `renderChildren` function calls `render`. As we progress through the tutorial you will notice a lot of calls to `renderChildren` to facilitate recursively traversing the tree of Smart Notification components. Now let's get started.
@@ -587,13 +591,18 @@ This is where most of the code will go to create our renderer. The `render` func
 We will now render who the notification came from. This will involve using the `from` property of the notification to render the `iconUrl` and `name` in our browser. This is the first use of the [hyperscript](https://github.com/hyperhype/hyperscript) library. The `h` function from the hyperscript library below, outputs a DOM element we provide as well as any additional elements as children of it. The snippet of code we will be adding inside the `render` function is shown below:
 
 ```js
-          return h('div.summary',
-            {id: node.id},
-            h('div.from__container',
-              h('img.from__icon', {src: notification.from.iconUrl, alt: notification.from.name}),
-              h('p.from__title', notification.from.name)
-            )
-          )
+return h(
+  'div.summary',
+  { id: node.id },
+  h(
+    'div.from__container',
+    h('img.from__icon', {
+      src: notification.from.iconUrl,
+      alt: notification.from.name,
+    }),
+    h('p.from__title', notification.from.name)
+  )
+);
 ```
 
 Place this code inside the `if(isRootOfNotification)` block as shown below:
@@ -912,7 +921,7 @@ When we're complete with this section our renderer will produce a Smart Notifica
 We will now render the detail of the notification. This will involve using the `detail` property of the notification and rendering its components. First we'll add the render of the `detail` property to our notification root with this snippet of code:
 
 ```js
-            notification.detail ? render(notification.detail) : undefined
+notification.detail ? render(notification.detail) : undefined;
 ```
 
 Place this code here:
@@ -975,7 +984,15 @@ Now go over to your browser and expand the detail. It should look like this:
 We will now render the actions of the smart notification on the tutorial. This will involve using the `actions` property of the notification which is an array of actions. With the work to add the actions to summary we are already most of the way there. All we need to do here is update our renderer to add the actions as children to our detail component. We'll modify the existing render code for the detail and replace it with this:
 
 ```js
-            return h('details.detail', h('summary.detail__title', 'Details'), renderChildren(node), h('div.action__container', notification.actions.map(action => render(action))))
+return h(
+  'details.detail',
+  h('summary.detail__title', 'Details'),
+  renderChildren(node),
+  h(
+    'div.action__container',
+    notification.actions.map((action) => render(action))
+  )
+);
 ```
 
 Replace the line with the `return` statement for the `Detail` component as shown below:
